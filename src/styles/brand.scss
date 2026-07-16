@@ -1,0 +1,42 @@
+// ===================================================================
+// 统一品牌设计令牌 —— 所有功能页共用，保证风格一致
+// 通过 @use "@/styles/brand.scss" as brand; 引入
+// ===================================================================
+
+// 品牌色
+$brand: #6366f1; // 靛蓝（主）
+$brand-deep: #4f46e5; // 深靛蓝
+$brand-cyan: #38bdf8; // 青
+$brand-fuchsia: #d946ef; // 品红
+$ink: #1f2440; // 主文字
+$ink-soft: #6b7290; // 次文字
+
+// 渐变
+$grad-brand: linear-gradient(120deg, #38bdf8, #6366f1, #d946ef);
+$grad-text: linear-gradient(120deg, #4f46e5, #38bdf8);
+$grad-primary: linear-gradient(120deg, #6366f1, #818cf8);
+
+// 页面浅色背景（带淡淡的青→品红色调）
+$page-bg: linear-gradient(135deg, #f4f6ff 0%, #eef1fb 50%, #f7f0fc 100%);
+
+// 玻璃面板
+$glass-bg: rgba(255, 255, 255, 0.72);
+$glass-border: rgba(99, 102, 241, 0.16);
+$glass-shadow: 0 10px 40px rgba(67, 56, 202, 0.08), 0 2px 8px rgba(17, 24, 39, 0.04);
+$glass-radius: 20px;
+
+// 复用混入
+@mixin glass-panel($radius: $glass-radius) {
+  background: $glass-bg;
+  backdrop-filter: blur(20px);
+  border: 1px solid $glass-border;
+  border-radius: $radius;
+  box-shadow: $glass-shadow;
+}
+
+@mixin grad-text {
+  background: $grad-text;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

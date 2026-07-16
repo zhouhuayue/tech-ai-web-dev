@@ -1,0 +1,212 @@
+/* ===================================================================
+   全局主题样式 —— 统一应用所有页面的基础观感
+   品牌色：靛蓝 #6366f1 · 青 #38bdf8 · 品红 #d946ef
+   =================================================================== */
+
+:root {
+  --brand: #6366f1;
+  --brand-2: #38bdf8;
+  --brand-3: #d946ef;
+  --brand-gradient: linear-gradient(120deg, #38bdf8, #6366f1, #d946ef);
+  --ring: rgba(99, 102, 241, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Roboto', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Vite 模板默认把 body 设成 flex 居中，会影响布局，这里重置 */
+body {
+  display: block;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* ===== 选中文本 ===== */
+::selection {
+  background: rgba(99, 102, 241, 0.25);
+  color: inherit;
+}
+
+/* ===== 自定义滚动条 ===== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99, 102, 241, 0.45) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.55), rgba(56, 189, 248, 0.55));
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.85), rgba(217, 70, 239, 0.7));
+  background-clip: padding-box;
+}
+
+/* ===================================================================
+   Ant Design Vue 组件统一润色（不破坏布局，仅提升观感）
+   =================================================================== */
+
+/* 卡片：更柔和的阴影与圆角，hover 微抬升 */
+.ant-card {
+  border-radius: 16px !important;
+  box-shadow: 0 4px 18px rgba(17, 24, 39, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.ant-card.ant-card-hoverable:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(99, 102, 241, 0.16);
+}
+
+/* 主按钮：渐变 + 发光 + hover 抬升 */
+.ant-btn-primary {
+  background: linear-gradient(120deg, #6366f1, #818cf8) !important;
+  border: none !important;
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.ant-btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(99, 102, 241, 0.45) !important;
+}
+.ant-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.ant-btn-default:hover {
+  border-color: var(--brand) !important;
+  color: var(--brand) !important;
+}
+
+/* 输入框 / 选择器：聚焦光晕 */
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-affix-wrapper-focused,
+.ant-select-focused .ant-select-selector,
+.ant-picker-focused {
+  box-shadow: 0 0 0 3px var(--ring) !important;
+}
+
+/* 表格：表头渐变质感、行 hover */
+.ant-table-thead > tr > th {
+  background: linear-gradient(180deg, #f6f7ff, #eef0ff) !important;
+  color: #3730a3 !important;
+  font-weight: 600 !important;
+}
+.ant-table-wrapper .ant-table {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* PageHeader 标题：渐变文字 */
+.ant-page-header-heading-title {
+  background: linear-gradient(120deg, #4f46e5, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800 !important;
+}
+
+/* Tabs 选中下划线加粗渐变 */
+.ant-tabs-ink-bar {
+  background: var(--brand-gradient) !important;
+  height: 3px !important;
+  border-radius: 3px;
+}
+
+/* 标签 / 徽标圆润 */
+.ant-tag {
+  border-radius: 8px;
+}
+
+/* 弹窗圆角 + 阴影 */
+.ant-modal-content {
+  border-radius: 18px !important;
+  box-shadow: 0 24px 60px rgba(17, 24, 39, 0.22) !important;
+}
+
+/* 下拉菜单圆角 */
+.ant-dropdown-menu,
+.ant-select-dropdown {
+  border-radius: 14px !important;
+  box-shadow: 0 12px 36px rgba(17, 24, 39, 0.16) !important;
+}
+
+/* 全局消息提示美化 */
+.ant-message-notice-content {
+  border-radius: 12px !important;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.18) !important;
+}
+
+/* ===================================================================
+   列表卡片入场动画（错峰淡入上浮）—— 覆盖应用/知识库/模型/MCP 列表页
+   =================================================================== */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.knowledge-content .ant-col {
+  animation: cardEnter 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.knowledge-content .ant-col:nth-child(1) { animation-delay: 0.02s; }
+.knowledge-content .ant-col:nth-child(2) { animation-delay: 0.07s; }
+.knowledge-content .ant-col:nth-child(3) { animation-delay: 0.12s; }
+.knowledge-content .ant-col:nth-child(4) { animation-delay: 0.17s; }
+.knowledge-content .ant-col:nth-child(5) { animation-delay: 0.22s; }
+.knowledge-content .ant-col:nth-child(6) { animation-delay: 0.27s; }
+.knowledge-content .ant-col:nth-child(7) { animation-delay: 0.32s; }
+.knowledge-content .ant-col:nth-child(8) { animation-delay: 0.37s; }
+.knowledge-content .ant-col:nth-child(n + 9) { animation-delay: 0.42s; }
+
+/* 空状态：图标轻微浮动 */
+.empty-state .empty-icon {
+  animation: emptyFloat 3.6s ease-in-out infinite;
+}
+@keyframes emptyFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* PageHeader 返回箭头：品牌色 hover */
+.ant-page-header-back-button {
+  color: #6366f1 !important;
+  transition: transform 0.2s ease;
+}
+.ant-page-header-back-button:hover {
+  transform: translateX(-3px);
+}
+
+/* 尊重用户的减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .knowledge-content .ant-col,
+  .empty-state .empty-icon {
+    animation: none !important;
+  }
+}
